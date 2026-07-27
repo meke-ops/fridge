@@ -1,0 +1,86 @@
+name: Fridge
+
+options:
+  bundleIdPrefix: com.mekeops
+  createIntermediateGroups: true
+  deploymentTarget:
+    iOS: "18.0"
+  xcodeVersion: "26.0"
+
+configs:
+  Debug: debug
+  Release: release
+
+configFiles:
+  Debug: Config/Debug.xcconfig
+  Release: Config/Release.xcconfig
+
+settings:
+  base:
+    CLANG_ANALYZER_LOCALIZABILITY_NONLOCAL: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_VERSION: "6.0"
+
+targets:
+  Fridge:
+    type: application
+    platform: iOS
+    sources:
+      - path: Fridge
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Fridge
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone:
+          - UIInterfaceOrientationPortrait
+        PRODUCT_BUNDLE_IDENTIFIER: com.mekeops.fridge
+        TARGETED_DEVICE_FAMILY: "1,2"
+
+  FridgeTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: FridgeTests
+    dependencies:
+      - target: Fridge
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.mekeops.fridge.tests
+
+  FridgeUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: FridgeUITests
+    dependencies:
+      - target: Fridge
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.mekeops.fridge.uitests
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+
+schemes:
+  Fridge:
+    build:
+      targets:
+        Fridge: all
+        FridgeTests:
+          - test
+        FridgeUITests:
+          - test
+    test:
+      gatherCoverageData: true
+      targets:
+        - FridgeTests
+        - FridgeUITests
+    run:
+      config: Debug
+    archive:
+      config: Release
