@@ -1,0 +1,30 @@
+{
+  "name": "fridge",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "mutation": "stryker run"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.24",
+    "@mozilla/readability": "^0.6.0",
+    "ai": "^7.0.37",
+    "convex": "^1.42.3",
+    "linkedom": "^0.18.13",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@edge-runtime/vm": "^5.0.0",
+    "@stryker-mutator/core": "^9.6.1",
+    "@stryker-mutator/vitest-runner": "^9.6.1",
+    "@types/bun": "latest",
+    "@types/node": "^26.1.1",
+    "@vitest/coverage-v8": "^4.1.10",
+    "convex-test": "^0.0.54",
+    "typescript": "^5.9.0",
+    "vitest": "^4.1.10"
+  }
+}
