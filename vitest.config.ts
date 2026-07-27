@@ -6,6 +6,7 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   test: {
     environment: "edge-runtime",
+    exclude: ["**/node_modules/**", "**/.stryker-tmp/**"],
     server: { deps: { inline: ["convex-test"] } },
     coverage: {
       provider: "v8",
