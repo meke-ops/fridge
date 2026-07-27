@@ -26,6 +26,11 @@ node_modules/
 # ── Yeni Convex backend (convex/) ───────────────────────────
 convex/_generated/
 
+# ── Test/kalite araç çıktıları ──────────────────────────────
+coverage/
+reports/
+.stryker-tmp/
+
 # ── Yeni SwiftUI uygulaması (ios/) ──────────────────────────
 xcuserdata/
 DerivedData/
