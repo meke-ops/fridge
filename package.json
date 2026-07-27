@@ -9,6 +9,7 @@
     "mutation": "stryker run"
   },
   "dependencies": {
+    "@ai-sdk/google": "^4.0.24",
     "@mozilla/readability": "^0.6.0",
     "ai": "^7.0.37",
     "convex": "^1.42.3",

@@ -1,3 +1,4 @@
+import { google } from "@ai-sdk/google";
 import { generateObject } from "ai";
 import type { z } from "zod";
 import { MODEL, RETRY_BACKOFF_BASE_MS } from "../constants";
@@ -59,7 +60,7 @@ export async function classifyText(
   prompt: string,
 ): Promise<z.infer<typeof itemAnalysisSchema>> {
   const { object } = await generateObject({
-    model: MODEL,
+    model: google(MODEL),
     system: SYSTEM_PROMPT,
     schema: itemAnalysisSchema,
     prompt,
@@ -72,7 +73,7 @@ export async function classifyImage(
   imageUrl: string,
 ): Promise<z.infer<typeof itemAnalysisSchema>> {
   const { object } = await generateObject({
-    model: MODEL,
+    model: google(MODEL),
     system: SYSTEM_PROMPT,
     schema: itemAnalysisSchema,
     messages: [
@@ -90,7 +91,7 @@ export async function classifyImage(
 
 export async function recommendItemNumbers(prompt: string): Promise<number[]> {
   const { object } = await generateObject({
-    model: MODEL,
+    model: google(MODEL),
     schema: recommendSchema,
     prompt,
   });
@@ -99,7 +100,7 @@ export async function recommendItemNumbers(prompt: string): Promise<number[]> {
 
 export async function productQueryFromText(prompt: string): Promise<string> {
   const { object } = await generateObject({
-    model: MODEL,
+    model: google(MODEL),
     schema: productQuerySchema,
     prompt,
   });
@@ -111,7 +112,7 @@ export async function productQueryFromImage(
   imageUrl: string,
 ): Promise<string> {
   const { object } = await generateObject({
-    model: MODEL,
+    model: google(MODEL),
     schema: productQuerySchema,
     messages: [
       {
@@ -130,7 +131,7 @@ export async function steerIntentsForPrompt(
   prompt: string,
 ): Promise<z.infer<typeof steerSchema>["intents"]> {
   const { object } = await generateObject({
-    model: MODEL,
+    model: google(MODEL),
     schema: steerSchema,
     prompt,
   });

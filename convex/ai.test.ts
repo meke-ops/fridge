@@ -100,10 +100,11 @@ describe("processItem", () => {
       searchText: "nice title a description. one two",
       intents: [{ kind: "copy", label: "Copy", value: "x" }],
     });
-    // The wiring contract: bare model id through the gateway, the Fridge
-    // system prompt, and the note text reaching the prompt.
+    // The wiring contract: the Gemini model via the google provider, the
+    // Fridge system prompt, and the note text reaching the prompt.
     const call = generateObjectMock.mock.calls[0]?.[0] as Record<string, unknown>;
-    expect(call.model).toBe("google/gemini-3.1-flash-lite");
+    expect((call.model as { modelId: string }).modelId).toBe("gemini-3.1-flash-lite");
+    expect((call.model as { provider: string }).provider).toContain("google");
     expect(String(call.system)).toContain("You are the classifier for Fridge");
     expect(String(call.prompt)).toContain("Note:\nlong article to read");
     const row = await t.run((ctx) =>

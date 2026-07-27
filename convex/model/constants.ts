@@ -4,10 +4,10 @@
  * taken from the previous backend and must not drift without a spec change.
  */
 
-// ── Model / gateway ─────────────────────────────────────────────────────────
-// Bare model-id strings route through the Vercel AI Gateway automatically
-// (authenticated via the AI_GATEWAY_API_KEY deployment env var).
-export const MODEL = "google/gemini-3.1-flash-lite";
+// ── Model ───────────────────────────────────────────────────────────────────
+// Called directly on Google's API via @ai-sdk/google (authenticated with the
+// GOOGLE_GENERATIVE_AI_API_KEY deployment env var).
+export const MODEL = "gemini-3.1-flash-lite";
 
 // ── Query caps ──────────────────────────────────────────────────────────────
 /** Practical per-query cap so a very large library can't blow the read limit. */
