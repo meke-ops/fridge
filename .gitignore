@@ -1,0 +1,36 @@
+# ── Uzak repoya GİTMEYECEKLER ────────────────────────────────
+# Planlama dokümanları (lokal çalışma)
+docs/
+
+# Eski kod — sadece lokal referans (bkz. CLAUDE.md)
+reference/
+
+# Ajan yönergeleri (lokal)
+CLAUDE.md
+
+# Ajan/araç konfigürasyonları (lokal)
+.claude/
+.agents/
+.argent/
+.codex/
+.vscode/
+skills-lock.json
+
+# ── Genel ────────────────────────────────────────────────────
+.DS_Store
+.env
+.env.*
+!.env.example
+node_modules/
+
+# ── Yeni Convex backend (convex/) ───────────────────────────
+convex/_generated/
+
+# ── Yeni SwiftUI uygulaması (ios/) ──────────────────────────
+xcuserdata/
+DerivedData/
+*.xcuserstate
+build/
+Pods/
+*.ipa
+*.dSYM.zip
