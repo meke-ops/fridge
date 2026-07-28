@@ -1,0 +1,6 @@
+included:
+  - Fridge
+  - FridgeTests
+  - FridgeUITests
+
+reporter: xcode
