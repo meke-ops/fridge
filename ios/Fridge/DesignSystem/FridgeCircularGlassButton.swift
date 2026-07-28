@@ -1,14 +1,13 @@
 import SwiftUI
 
 struct FridgeCircularGlassButton: View {
-    let systemImage: String
+    let icon: FridgeIcon
     let accessibilityLabel: String
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            Image(systemName: systemImage)
-                .font(.system(size: 17, weight: .semibold))
+            FridgeIconView(icon: icon)
                 .frame(width: 54, height: 54)
                 .contentShape(.circle)
         }

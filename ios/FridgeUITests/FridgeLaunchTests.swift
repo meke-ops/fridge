@@ -80,7 +80,7 @@ final class FridgeLaunchTests: XCTestCase {
     }
 
     @MainActor
-    func testAddButtonExpandsActionsInsideBottomBar() {
+    func testSystemTabBarSwitchesTabsAndKeepsTheAddButtonInert() {
         let app = XCUIApplication()
         app.launch()
 
@@ -92,27 +92,26 @@ final class FridgeLaunchTests: XCTestCase {
         XCTAssertTrue(appleButton.waitForExistence(timeout: 2))
         appleButton.tap()
 
-        let addButton = app.buttons["home.add"]
-        let noteButton = app.buttons["add.note"]
-        let linkButton = app.buttons["add.link"]
-        let photosButton = app.buttons["add.photos"]
-        let cameraButton = app.buttons["add.camera"]
+        let homeTab = app.buttons["Home"]
+        let tidyTab = app.buttons["Tidy"]
+        let addTab = app.buttons["Add"]
+        let homeSearch = app.buttons["home.search"]
 
-        XCTAssertTrue(addButton.waitForExistence(timeout: 2))
-        XCTAssertFalse(noteButton.exists)
-        addButton.tap()
+        XCTAssertTrue(homeTab.waitForExistence(timeout: 2))
+        XCTAssertTrue(app.buttons["Shelves"].exists)
+        XCTAssertTrue(tidyTab.exists)
+        XCTAssertTrue(addTab.exists)
+        XCTAssertTrue(homeSearch.exists)
 
-        XCTAssertTrue(noteButton.waitForExistence(timeout: 2))
-        XCTAssertTrue(linkButton.exists)
-        XCTAssertTrue(photosButton.exists)
-        XCTAssertTrue(cameraButton.exists)
-        XCTAssertTrue(noteButton.isHittable)
-        XCTAssertTrue(linkButton.isHittable)
-        XCTAssertTrue(photosButton.isHittable)
-        XCTAssertTrue(cameraButton.isHittable)
+        tidyTab.tap()
+        XCTAssertTrue(app.staticTexts["Tidy"].waitForExistence(timeout: 2))
 
-        addButton.tap()
-        XCTAssertFalse(noteButton.waitForExistence(timeout: 1))
+        homeTab.tap()
+        XCTAssertTrue(homeSearch.waitForExistence(timeout: 2))
+
+        // The add flow is not built yet: the "+" must not navigate anywhere.
+        addTab.tap()
+        XCTAssertTrue(homeSearch.exists)
     }
 
     @MainActor

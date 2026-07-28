@@ -15,6 +15,17 @@ iOS 18 fallback.
 
 `project.yml` is the source of truth for the generated Xcode project.
 
+## Icons
+
+`Fridge/Resources/Assets.xcassets/Icons` holds bold-weight SVGs from
+[Phosphor Icons](https://phosphoricons.com) (MIT), vendored one file per icon
+in use. The `PhosphorSwift` package was evaluated and rejected: it bundles every
+icon in every weight and adds 85 MB to the app. To add an icon, copy
+`<name>-bold.svg` from the Phosphor repository into a new imageset (template
+rendering intent, vector representation preserved) and add a case to
+`FridgeIcon`. The Apple logo on the sign-in button stays an SF Symbol, as
+Apple's brand guidelines require.
+
 ## Commands
 
 ```sh

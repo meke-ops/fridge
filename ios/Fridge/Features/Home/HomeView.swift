@@ -6,7 +6,7 @@ struct HomeView: View {
     var body: some View {
         VStack(alignment: .trailing) {
             FridgeCircularGlassButton(
-                systemImage: "magnifyingglass",
+                icon: .search,
                 accessibilityLabel: "Search",
                 action: onSearch
             )

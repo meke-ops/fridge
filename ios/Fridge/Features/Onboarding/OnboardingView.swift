@@ -40,7 +40,7 @@ struct OnboardingView: View {
 
     private var backButton: some View {
         Button(action: showPreviousPage) {
-            Image(systemName: "chevron.left")
+            FridgeIconView(icon: .back, size: 20)
                 .frame(
                     width: FridgeMetrics.spacing(3),
                     height: FridgeMetrics.spacing(3)
